@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goldfish — Flat Frog Ventures</title>
+<style>
+:root{--bg:#070a09;--panel:#0d120f;--ink:#f4f7f2;--muted:#8d9990;--line:#202a23;--frog:#a6ff4d;--blue:#55aaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;z-index:-1}
+a{color:inherit;text-decoration:none}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:#070a09cc;backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.logo{font-weight:800;letter-spacing:.16em;font-size:14px}.logo b{color:var(--muted);font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--frog);box-shadow:0 0 20px var(--frog);margin-right:10px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:#9aa49c;font-size:13px}
+nav a.active{color:var(--frog)}
+.pill{border:1px solid #385026;color:var(--frog);padding:9px 14px;border-radius:30px;font-size:12px}
+main{max-width:1120px;margin:0 auto;padding:56px 6vw 96px}
+.kicker{font-size:10px;letter-spacing:.2em;color:#78837b;font-weight:700;text-transform:uppercase}
+.kicker:before{content:"";display:inline-block;width:24px;height:1px;background:var(--frog);vertical-align:middle;margin-right:10px}
+h1{font-size:clamp(38px,5.5vw,72px);letter-spacing:-.05em;line-height:.96;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--frog)}
+.lead{font-size:18px;color:#a6b0a8;max-width:720px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px}
+.card h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--frog);margin:0 0 14px}
+.card.blue h2{color:var(--blue)}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #304035;padding:4px 10px;border-radius:20px;font-size:11px;color:var(--ink)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--frog);display:inline-block}
+.chat-log{min-height:260px;max-height:380px;overflow-y:auto;border:1px solid var(--line);background:#070a09;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.msg{padding:11px 14px;border:1px solid var(--line);font-size:14px;max-width:90%}
+.msg.user{align-self:flex-end;background:#111a13;border-color:#385026}
+.msg.ai{align-self:flex-start;background:#0b1116;border-color:#26394d}
+.msg small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+label{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#070a09;border:1px solid var(--line);color:var(--ink);padding:11px 12px;font-family:inherit;font-size:14px}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{cursor:pointer;border:0;padding:12px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn-frog{background:var(--frog);color:#071006}
+.btn-blue{background:var(--blue);color:#06101a}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.lessons{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:260px;overflow-y:auto}
+.lesson{border:1px solid var(--line);background:#070a09;padding:10px 12px;font-size:13px}
+.lesson .meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.lesson .tag-tentative{color:#f5c451}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+footer{padding:34px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#6f7b72;font-size:11px;letter-spacing:.08em}
+@media(max-width:860px){.grid{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><span class="dot"></span>FLAT FROG <b>VENTURES</b></a>
+  <nav>
+    <a href="index.html#why">WHY</a>
+    <a href="index.html#venture">VENTURE</a>
+    <a href="goldfish.html" class="active">GOLDFISH</a>
+    <a href="index.html#company">COMPANY</a>
+  </nav>
+  <a class="pill" href="https://zevago.app">MEET ZEVAGO ↗</a>
+</header>
+
+<main>
+  <div class="kicker">SPOKANE, WA · VERIFIED MEMORY AI</div>
+  <h1>Meet <em>Goldfish.</em><br>Teach it what’s real.</h1>
+  <p class="lead">Goldfish is our grounded AI companion—built to remember what actually happened, admit when it needs to re-check, and help people get off the couch and into the real world.</p>
+
+  <div class="grid">
+    <section class="card">
+      <div class="status-row">
+        <h2>01 / Ask Goldfish</h2>
+        <span class="badge"><i></i><span id="modeLabel">Preview Sandbox</span></span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg ai">
+          <small>Goldfish</small>
+          I’m Goldfish. Ask me a question or test how I handle real-world event details—if I get something wrong, teach me on the right so a verified correction can be reviewed.
+        </div>
+      </div>
+      <form id="chatForm">
+        <label for="chatInput">Message</label>
+        <input id="chatInput" type="text" placeholder="Ask about a Spokane event, flyer rule, or Goldfish’s memory..." required>
+        <div class="row">
+          <button class="btn-frog" type="submit">Send</button>
+          <button class="btn-ghost" type="button" id="clearChat">Clear</button>
+        </div>
+      </form>
+      <p class="note">Public suggestions are queued as <strong>tentative</strong> until verified—nobody can poison Goldfish’s memory directly.</p>
+    </section>
+
+    <section class="card blue">
+      <h2>02 / Teach a Lesson</h2>
+      <form id="lessonForm">
+        <label for="lessonDomain">Topic</label>
+        <select id="lessonDomain">
+          <option value="zevago-events">Zevago Events &amp; Flyers</option>
+          <option value="spokane-local">Spokane Local Knowledge</option>
+          <option value="goldfish-reasoning">Goldfish Reasoning &amp; Honesty</option>
+        </select>
+
+        <label for="lessonPrompt">What was asked / input</label>
+        <input id="lessonPrompt" type="text" placeholder="e.g. Flyer says '21+ with valid ID'" required>
+
+        <label for="lessonCorrection">What Goldfish should learn</label>
+        <textarea id="lessonCorrection" placeholder="e.g. 'valid ID' means age verification, not Idaho (ID)." required></textarea>
+
+        <div class="row">
+          <button class="btn-blue" type="submit">Queue Lesson</button>
+          <button class="btn-ghost" type="button" id="exportJsonl">Export JSONL</button>
+        </div>
+      </form>
+
+      <div class="lessons" id="lessonList"></div>
+      <p class="note">Exports in the shared <code>{messages, meta}</code> ChatML JSONL format used by both Goldfish and Zevago.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="logo"><span class="dot"></span>FLAT FROG <b>VENTURES</b></div>
+  <div>GOLDFISH + ZEVAGO · REAL-WORLD CONNECTION</div>
+  <div>© 2026 FLAT FROG VENTURES LLC</div>
+</footer>
+
+<script>
+// Set this to your Firebase / Cloud Run endpoint when live backend is connected.
+const GOLDFISH_API_ENDPOINT = "";
+const STORAGE_KEY = "ffv_goldfish_lessons_v1";
+
+const modeLabel = document.getElementById("modeLabel");
+const chatLog = document.getElementById("chatLog");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const lessonForm = document.getElementById("lessonForm");
+const lessonList = document.getElementById("lessonList");
+
+if (GOLDFISH_API_ENDPOINT) modeLabel.textContent = "Live Cloud";
+
+function loadLessons() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function saveLessons(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function appendMsg(role, text) {
+  const el = document.createElement("div");
+  el.className = "msg " + (role === "user" ? "user" : "ai");
+  const tag = document.createElement("small");
+  tag.textContent = role === "user" ? "You" : "Goldfish";
+  const body = document.createElement("div");
+  body.textContent = text;
+  el.appendChild(tag);
+  el.appendChild(body);
+  chatLog.appendChild(el);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function renderLessons() {
+  const items = loadLessons();
+  lessonList.innerHTML = "";
+  if (!items.length) {
+    lessonList.innerHTML = '<div class="note">No queued lessons yet. Submit one above to test the shared JSONL export.</div>';
+    return;
+  }
+  for (const item of items.slice().reverse()) {
+    const div = document.createElement("div");
+    div.className = "lesson";
+    div.innerHTML =
+      `<div class="meta"><span>${item.domain}</span><span class="tag-tentative">${item.status}</span></div>` +
+      `<div><strong>Prompt:</strong> ${escapeHtml(item.prompt)}</div>` +
+      `<div><strong>Lesson:</strong> ${escapeHtml(item.correction)}</div>`;
+    lessonList.appendChild(div);
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+chatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = chatInput.value.trim();
+  if (!q) return;
+  appendMsg("user", q);
+  chatInput.value = "";
+
+  if (GOLDFISH_API_ENDPOINT) {
+    try {
+      const res = await fetch(GOLDFISH_API_ENDPOINT + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: q })
+      });
+      const data = await res.json();
+      appendMsg("ai", data.answer || "No answer returned.");
+      return;
+    } catch {
+      appendMsg("ai", "Cloud endpoint unreachable right now—falling back to local preview.");
+    }
+  }
+  appendMsg("ai", "Preview mode: Goldfish isn’t wired to the live cloud endpoint yet. Use 'Teach a Lesson' on the right to queue verified training examples.");
+});
+
+document.getElementById("clearChat").addEventListener("click", () => {
+  chatLog.innerHTML = "";
+  appendMsg("ai", "Session cleared. Ask a question or queue a lesson on the right.");
+});
+
+lessonForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const entry = {
+    domain: document.getElementById("lessonDomain").value,
+    prompt: document.getElementById("lessonPrompt").value.trim(),
+    correction: document.getElementById("lessonCorrection").value.trim(),
+    status: "tentative",
+    created_at: new Date().toISOString()
+  };
+  if (!entry.prompt || !entry.correction) return;
+  const items = loadLessons();
+  items.push(entry);
+  saveLessons(items);
+  lessonForm.reset();
+  renderLessons();
+});
+
+document.getElementById("exportJsonl").addEventListener("click", () => {
+  const items = loadLessons();
+  const lines = items.map(item => JSON.stringify({
+    messages: [
+      { role: "system", content: "You are Goldfish. Answer accurately from verified facts and admit uncertainty when needed." },
+      { role: "user", content: item.prompt },
+      { role: "assistant", content: item.correction }
+    ],
+    meta: { domain: item.domain, status: item.status, created_at: item.created_at, source: "flatfrogventures-teach" }
+  }));
+  const blob = new Blob([lines.join("\n") + (lines.length ? "\n" : "")], { type: "application/x-ndjson" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "goldfish-teach-lessons.jsonl";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+renderLessons();
+</script>
+</body>
+</html>
